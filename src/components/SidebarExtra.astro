@@ -1,8 +1,22 @@
 ---
+import { CURRENTLY } from '../consts';
 import SocialLinks from './SocialLinks.astro';
 ---
 
 <aside class="side-extra">
+  <section class="box">
+    <h2>Currently</h2>
+    <dl class="currently">
+      {
+        CURRENTLY.map(({ label, value }) => (
+          <>
+            <dt>{label}:</dt>
+            <dd>{value}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </section>
   <section class="box">
     <h2>Links</h2>
     <SocialLinks />

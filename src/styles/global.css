@@ -296,6 +296,25 @@ a:hover {
   color: var(--ochre);
 }
 
+.currently {
+  margin: 0;
+  padding: 6px;
+}
+
+.currently dt {
+  color: var(--ochre);
+}
+
+.currently dd {
+  margin: 0;
+}
+
+.currently dd + dt {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--rule);
+}
+
 /* ---------- Page titles: plain type, each section marked a bit differently ---------- */
 .page-title {
   margin: 4px 0 14px;

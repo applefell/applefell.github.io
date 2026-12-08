@@ -22,3 +22,9 @@ export const SOCIAL_LINKS = [
   { label: 'Bluesky', href: 'https://bsky.app/profile/applefell.bsky.social' },
   { label: 'RSS', href: '/rss.xml' },
 ];
+
+// The sidebar's "Currently" box. Edit a value, or add a line to add a row, e.g.
+// { label: 'Playing', value: 'Game name' },
+export const CURRENTLY: { label: string; value: string }[] = [
+  { label: 'Listening to', value: 'NITROUS — Don Toliver' },
+];
