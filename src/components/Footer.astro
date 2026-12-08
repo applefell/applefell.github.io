@@ -1,17 +1,11 @@
 ---
-import { NAV_LINKS } from '../consts';
-import { isoDate } from '../lib/content';
-import SocialLinks from './SocialLinks.astro';
-
-const built = new Date();
+import { NAV_LINKS, SITE_TITLE } from '../consts';
 ---
 
-<footer class="statusbar">
-  <p>Last built <time datetime={built.toISOString()}>{isoDate(built)}</time></p>
-  <nav aria-label="Footer" class="ring">
-    <span aria-hidden="true">[</span>
-    {NAV_LINKS.map(({ label, href }) => <a href={href}>{label}</a>)}
-    <span aria-hidden="true">]</span>
+<footer class="foot">
+  <nav aria-label="Footer">
+    {NAV_LINKS.map(({ label, href }) => <a href={href}>[{label}]</a>)}
+    <a href="#top">[Top]</a>
   </nav>
-  <SocialLinks variant="inline" />
+  <p>{SITE_TITLE}, built with Astro and hosted on GitHub Pages.</p>
 </footer>

@@ -47,3 +47,44 @@ export function postStamp(date: Date): 'New' | 'Archive' | 'Post' {
   if (days <= 45) return 'New';
   return days > 365 ? 'Archive' : 'Post';
 }
+
+export type Project = CollectionEntry<'projects'>;
+
+export interface IndexRow {
+  date: string;
+  title: string;
+  href: string;
+  note: string;
+  tags: { name: string; href?: string }[];
+  flag?: string;
+  action?: { href: string; text: string };
+}
+
+export interface IndexGroup {
+  label?: string;
+  more?: { href: string; text: string };
+  rows: IndexRow[];
+}
+
+export function postRow(post: Post): IndexRow {
+  const stamp = postStamp(post.data.pubDate);
+  return {
+    date: isoDate(post.data.pubDate),
+    title: post.data.title,
+    href: `/blog/${post.id}/`,
+    note: post.data.description,
+    tags: post.data.tags.map((name) => ({ name, href: `/blog/tags/${tagSlug(name)}/` })),
+    flag: stamp === 'Post' ? undefined : stamp,
+  };
+}
+
+export function projectRow({ id, data }: Project): IndexRow {
+  return {
+    date: String(data.year),
+    title: data.title,
+    href: `/projects/#${id}`,
+    note: data.description,
+    tags: data.tags.map((name) => ({ name })),
+    action: data.liveUrl ? { href: data.liveUrl, text: 'view' } : undefined,
+  };
+}

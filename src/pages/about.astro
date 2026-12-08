@@ -1,52 +1,53 @@
 ---
+import Banner from '../components/Banner.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="About" description="Who Angie is, what Angie likes, and how this site is built.">
-  <h1 class="page-title">About me</h1>
+  <Banner title="About me" />
 
-  <div class="split">
-    <div class="prose">
-      <p>
-        If the home page didn't give it away my name's Angie. I like doin stuff on computers like
-        playing games and programming. Love playing Minecraft, Roblox, Payday 2, and all the neat
-        games like that. Latest video game infatuation definitely anything VR related, can't get
-        enough of that stuff.
-      </p>
-      <p>
-        Most people probably know me from insta but if you don't that's pretty neat. Used to have a
-        discord bot called YuiBot that I ultimately deleted cause I got tired of it (might make
-        another). otherwise I've been working mostly on learning game development &amp; computer
-        science in general. Also love music, mostly types of metal (Slipknot, Architects, Megadeth)
-        and futurebass (Nanahira, YUC'e, Moe Shop) but I do branch out from time to time.
-      </p>
-    </div>
-
-    <dl class="spec">
-      <div>
-        <dt>Games</dt>
-        <dd>Minecraft, Roblox, Payday 2, anything VR</dd>
-      </div>
-      <div>
-        <dt>Learning</dt>
-        <dd>Game development, computer science</dd>
-      </div>
-      <div>
-        <dt>Metal</dt>
-        <dd>Slipknot, Architects, Megadeth</dd>
-      </div>
-      <div>
-        <dt>Futurebass</dt>
-        <dd>Nanahira, YUC'e, Moe Shop</dd>
-      </div>
-    </dl>
+  <div class="prose">
+    <p>
+      If the home page didn't give it away my name's Angie. I like doin stuff on computers like
+      playing games and programming. Love playing Minecraft, Roblox, Payday 2, and all the neat
+      games like that. Latest video game infatuation definitely anything VR related, can't get
+      enough of that stuff.
+    </p>
+    <p>
+      Most people probably know me from insta but if you don't that's pretty neat. Used to have a
+      discord bot called YuiBot that I ultimately deleted cause I got tired of it (might make
+      another). otherwise I've been working mostly on learning game development &amp; computer
+      science in general. Also love music, mostly types of metal (Slipknot, Architects, Megadeth)
+      and futurebass (Nanahira, YUC'e, Moe Shop) but I do branch out from time to time.
+    </p>
   </div>
 
+  <table class="facts">
+    <tbody>
+      <tr>
+        <th scope="row">Games</th>
+        <td>Minecraft, Roblox, Payday 2, anything VR</td>
+      </tr>
+      <tr>
+        <th scope="row">Learning</th>
+        <td>Game development, computer science</td>
+      </tr>
+      <tr>
+        <th scope="row">Metal</th>
+        <td>Slipknot, Architects, Megadeth</td>
+      </tr>
+      <tr>
+        <th scope="row">Futurebass</th>
+        <td>Nanahira, YUC'e, Moe Shop</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr />
+
   <section aria-labelledby="colophon">
-    <div class="section-head">
-      <h2 id="colophon">Colophon</h2>
-    </div>
+    <h2 id="colophon">Colophon</h2>
     <div class="prose">
       <p>
         This is a static site built with <a href="https://astro.build">Astro</a>. Posts and projects
@@ -54,16 +55,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         trackers, and no JavaScript needed to read it.
       </p>
       <p>
-        Headings are set in Big Shoulders, text in IBM Plex Sans, and the small print in IBM Plex
-        Mono.
+        Headings are set in Impact, text in Verdana, and the menus, dates and tables in Courier
+        New, using whatever copies your computer already has.
       </p>
     </div>
   </section>
 
+  <hr />
+
   <section aria-labelledby="contact">
-    <div class="section-head">
-      <h2 id="contact">Contact me</h2>
-    </div>
+    <h2 id="contact">Contact me</h2>
     <SocialLinks />
   </section>
 </BaseLayout>

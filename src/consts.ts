@@ -8,9 +8,10 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'RSS', href: '/rss.xml' },
 ];
 
-// Edit social links here; the home page, About page and footer all read this list.
+// Edit social links here; the sidebar and About page both read this list.
 export const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/applefell' },
   { label: 'Instagram', href: 'https://www.instagram.com/apple.fell/' },

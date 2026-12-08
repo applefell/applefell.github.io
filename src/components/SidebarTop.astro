@@ -1,23 +1,27 @@
 ---
 import { NAV_LINKS, SITE_TITLE } from '../consts';
+import Emblem from './Emblem.astro';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="masthead">
-  <a class="brand" href="/">{SITE_TITLE}</a>
+<div class="side-top">
+  <a class="brand" href="/">
+    <Emblem />
+    <span>{SITE_TITLE}</span>
+  </a>
   <nav aria-label="Main">
-    <ul>
+    <ul class="menu">
       {
         NAV_LINKS.map(({ label, href }) => (
           <li>
             <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-              {label}
+              [{label.toUpperCase()}]
             </a>
           </li>
         ))
       }
     </ul>
   </nav>
-</header>
+</div>

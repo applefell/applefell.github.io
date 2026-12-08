@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import Banner from '../components/Banner.astro';
 import { isoDate, tagSlug, type Post } from '../lib/content';
 import BaseLayout from './BaseLayout.astro';
 
@@ -16,40 +17,40 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 <BaseLayout title={title} description={description} type="article">
   <article>
-    <header class="post-header">
-      <p class="crumbs">
-        <a href="/">~</a> / <a href="/blog/">blog</a> / {post.id}
-      </p>
-      <h1>{title}</h1>
-      <dl class="post-facts">
-        <div>
-          <dt>Posted</dt>
-          <dd><time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time></dd>
-        </div>
+    <p class="crumbs">
+      <a href="/">home</a> &gt; <a href="/blog/">blog</a> &gt; {post.id}
+    </p>
+    <Banner title={title} />
+    <table class="facts">
+      <tbody>
+        <tr>
+          <th scope="row">Posted</th>
+          <td><time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time></td>
+        </tr>
         {
           updatedDate && (
-            <div>
-              <dt>Updated</dt>
-              <dd>
+            <tr>
+              <th scope="row">Updated</th>
+              <td>
                 <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time>
-              </dd>
-            </div>
+              </td>
+            </tr>
           )
         }
         {
           tags.length > 0 && (
-            <div>
-              <dt>Tags</dt>
-              <dd>
+            <tr>
+              <th scope="row">Tags</th>
+              <td class="taglist">
                 {tags.map((tag) => (
-                  <a href={`/blog/tags/${tagSlug(tag)}/`}>#{tag}</a>
+                  <a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
                 ))}
-              </dd>
-            </div>
+              </td>
+            </tr>
           )
         }
-      </dl>
-    </header>
+      </tbody>
+    </table>
 
     {
       toc.length > 1 && (
@@ -66,16 +67,20 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
       )
     }
 
+    <hr />
+
     <div class="prose">
       <slot />
     </div>
   </article>
 
+  <hr />
+
   <nav class="pager" aria-label="More posts">
     {
       older && (
         <a class="older" href={`/blog/${older.id}/`} rel="prev">
-          <span>Older post</span>
+          <span>[&lt;&lt; Older post]</span>
           {older.data.title}
         </a>
       )
@@ -83,7 +88,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     {
       newer && (
         <a class="newer" href={`/blog/${newer.id}/`} rel="next">
-          <span>Newer post</span>
+          <span>[Newer post &gt;&gt;]</span>
           {newer.data.title}
         </a>
       )

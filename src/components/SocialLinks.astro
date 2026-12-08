@@ -1,13 +1,8 @@
 ---
 import { SOCIAL_LINKS } from '../consts';
-
-interface Props {
-  variant?: 'blocks' | 'inline';
-}
-const { variant = 'blocks' } = Astro.props;
 ---
 
-<ul class={`social social-${variant}`}>
+<ul class="social">
   {
     SOCIAL_LINKS.map(({ label, href }) => (
       <li>

@@ -1,8 +1,10 @@
 ---
+import Banner from '../components/Banner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" noindex>
-  <h1 class="page-title">404</h1>
-  <p>There's no page at this address. Try the <a href="/">home page</a> or the <a href="/blog/">blog</a>.</p>
+  <Banner title="404" />
+  <p>There's no page at this address.</p>
+  <p class="actions"><a href="/">[Home page]</a> <a href="/blog/">[Blog]</a></p>
 </BaseLayout>

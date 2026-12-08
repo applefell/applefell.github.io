@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  tagline?: string;
+  big?: boolean;
+}
+const { title, tagline, big = false } = Astro.props;
+---
+
+<header class:list={['banner', { 'banner-big': big }]}>
+  <div class="banner-art" aria-hidden="true">
+    <span class="banner-slab"></span>
+    <span class="banner-strip"></span>
+    {big && <span class="banner-stamp">EST.<br />2023</span>}
+  </div>
+  <h1>{title}</h1>
+  {tagline && <p>{tagline}</p>}
+</header>

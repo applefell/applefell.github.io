@@ -1,7 +1,8 @@
 ---
-import PostCard from '../../../components/PostCard.astro';
+import Banner from '../../../components/Banner.astro';
+import IndexTable from '../../../components/IndexTable.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import { getPosts, getTags } from '../../../lib/content';
+import { getPosts, getTags, postRow } from '../../../lib/content';
 
 export async function getStaticPaths() {
   return getTags(await getPosts()).map((tag) => ({
@@ -14,7 +15,7 @@ const { name, posts } = Astro.props;
 ---
 
 <BaseLayout title={`Posts tagged ${name}`} description={`Every post tagged ${name}.`}>
-  <h1 class="page-title">#{name}</h1>
-  <p class="crumbs"><a href="/blog/">All posts</a></p>
-  {posts.map((post) => <PostCard post={post} />)}
+  <Banner title={`Tag: ${name}`} />
+  <IndexTable caption={`Posts tagged ${name}`} groups={[{ rows: posts.map(postRow) }]} />
+  <p class="actions"><a href="/blog/">[All posts]</a></p>
 </BaseLayout>

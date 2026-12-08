@@ -1,27 +1,33 @@
 ---
-import PostCard from '../../components/PostCard.astro';
+import Banner from '../../components/Banner.astro';
+import IndexTable from '../../components/IndexTable.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts, getTags } from '../../lib/content';
+import { getPosts, getTags, postRow } from '../../lib/content';
 
 const posts = await getPosts();
 const tags = getTags(posts);
 ---
 
 <BaseLayout title="Blog" description="Every post, newest first.">
-  <h1 class="page-title">Blog</h1>
+  <Banner title="Blog" />
   {
     tags.length > 0 && (
-      <ul class="tags tag-filter" aria-label="Filter by tag">
+      <p class="taglist">
+        Filter by tag:{' '}
         {tags.map((tag) => (
-          <li>
-            <a href={`/blog/tags/${tag.slug}/`}>
-              #{tag.name} ({tag.posts.length})
-            </a>
-          </li>
+          <a href={`/blog/tags/${tag.slug}/`}>
+            [{tag.name} ({tag.posts.length})]
+          </a>
         ))}
-      </ul>
+      </p>
     )
   }
-  {posts.length === 0 && <p>No posts yet.</p>}
-  {posts.map((post) => <PostCard post={post} />)}
+  {
+    posts.length === 0 ? (
+      <p>No posts yet.</p>
+    ) : (
+      <IndexTable caption="All posts, newest first" groups={[{ rows: posts.map(postRow) }]} />
+    )
+  }
+  <p class="actions"><a href="/rss.xml">[Subscribe by RSS]</a></p>
 </BaseLayout>

@@ -1,0 +1,34 @@
+---
+import { getPosts, isoDate } from '../lib/content';
+import Badges from './Badges.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const posts = await getPosts();
+const built = new Date();
+---
+
+<aside class="side-extra">
+  <section class="box">
+    <h2>Site info</h2>
+    <dl class="status">
+      <dt>STATUS:</dt>
+      <dd class="online">ONLINE</dd>
+      <dt>HOST:</dt>
+      <dd>GH-PAGES</dd>
+      <dt>NODE:</dt>
+      <dd>APPLEFELL</dd>
+      <dt>POSTS:</dt>
+      <dd>{posts.length}</dd>
+      <dt>BUILT:</dt>
+      <dd><time datetime={built.toISOString()}>{isoDate(built)}</time></dd>
+    </dl>
+  </section>
+  <section class="box">
+    <h2>Buttons</h2>
+    <Badges />
+  </section>
+  <section class="box">
+    <h2>Links</h2>
+    <SocialLinks />
+  </section>
+</aside>

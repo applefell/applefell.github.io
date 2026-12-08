@@ -1,66 +1,46 @@
 ---
 import { Image } from 'astro:assets';
 import friends from '../assets/friends-vrchat.jpg';
-import PostCard from '../components/PostCard.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import SocialLinks from '../components/SocialLinks.astro';
-import { NAV_LINKS, SITE_TITLE } from '../consts';
+import Banner from '../components/Banner.astro';
+import IndexTable from '../components/IndexTable.astro';
+import { SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPosts, getProjects } from '../lib/content';
+import { getPosts, getProjects, postRow, projectRow } from '../lib/content';
 
 const posts = (await getPosts()).slice(0, 5);
 const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4);
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <div class="hero-text">
-      <h1>{SITE_TITLE}</h1>
-      <p>Decided to finally use my domain for more than a minecraft server (⌐■_■)</p>
-      <ul class="hero-nav">
-        {
-          NAV_LINKS.slice(1).map(({ label, href }) => (
-            <li>
-              <a href={href}>{label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <figure class="hero-art">
-      <Image
-        src={friends}
-        alt="Hanging out with friends in VRChat"
-        widths={[480, 720, 960]}
-        sizes="(max-width: 800px) 90vw, 480px"
-        loading="eager"
-      />
-      <figcaption>Love my friends :3</figcaption>
-    </figure>
-  </section>
+  <Banner
+    big
+    title={SITE_TITLE}
+    tagline="Decided to finally use my domain for more than a minecraft server (⌐■_■)"
+  />
 
-  <section aria-labelledby="featured">
-    <div class="section-head">
-      <h2 id="featured">Featured projects</h2>
-      <a href="/projects/">All projects</a>
-    </div>
-    <div class="project-grid">
-      {featured.map((project) => <ProjectCard project={project} heading="h3" />)}
-    </div>
-  </section>
+  <figure class="print">
+    <Image
+      src={friends}
+      alt="Hanging out with friends in VRChat"
+      widths={[480, 720, 960]}
+      sizes="(max-width: 720px) 90vw, 620px"
+      loading="eager"
+    />
+    <figcaption>Love my friends :3</figcaption>
+  </figure>
 
-  <section aria-labelledby="recent">
-    <div class="section-head">
-      <h2 id="recent">Recent posts</h2>
-      <a href="/blog/">All posts</a>
-    </div>
-    {posts.map((post) => <PostCard post={post} heading="h3" />)}
-  </section>
+  <hr />
 
-  <section aria-labelledby="elsewhere">
-    <div class="section-head">
-      <h2 id="elsewhere">Elsewhere</h2>
-    </div>
-    <SocialLinks />
-  </section>
+  <h2>Site index</h2>
+  <IndexTable
+    caption="Recent blog posts and featured projects"
+    groups={[
+      { label: 'Blog posts', more: { href: '/blog/', text: 'all posts' }, rows: posts.map(postRow) },
+      {
+        label: 'Projects',
+        more: { href: '/projects/', text: 'all projects' },
+        rows: featured.map(projectRow),
+      },
+    ]}
+  />
 </BaseLayout>
