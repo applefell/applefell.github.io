@@ -1,0 +1,20 @@
+---
+import { SOCIAL_LINKS } from '../consts';
+
+interface Props {
+  variant?: 'blocks' | 'inline';
+}
+const { variant = 'blocks' } = Astro.props;
+---
+
+<ul class={`social social-${variant}`}>
+  {
+    SOCIAL_LINKS.map(({ label, href }) => (
+      <li>
+        <a href={href} rel={href.startsWith('http') ? 'me noopener' : undefined}>
+          {label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

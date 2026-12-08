@@ -1,0 +1,17 @@
+---
+import { NAV_LINKS } from '../consts';
+import { isoDate } from '../lib/content';
+import SocialLinks from './SocialLinks.astro';
+
+const built = new Date();
+---
+
+<footer class="statusbar">
+  <p>Last built <time datetime={built.toISOString()}>{isoDate(built)}</time></p>
+  <nav aria-label="Footer" class="ring">
+    <span aria-hidden="true">[</span>
+    {NAV_LINKS.map(({ label, href }) => <a href={href}>{label}</a>)}
+    <span aria-hidden="true">]</span>
+  </nav>
+  <SocialLinks variant="inline" />
+</footer>

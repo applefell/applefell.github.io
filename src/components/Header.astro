@@ -1,0 +1,23 @@
+---
+import { NAV_LINKS, SITE_TITLE } from '../consts';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="masthead">
+  <a class="brand" href="/">{SITE_TITLE}</a>
+  <nav aria-label="Main">
+    <ul>
+      {
+        NAV_LINKS.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

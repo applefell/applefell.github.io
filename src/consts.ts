@@ -1,0 +1,21 @@
+export const SITE_TITLE = "Angie's Silly Site";
+export const SITE_DESCRIPTION =
+  "Angie's personal site: games, programming, VR, music and the occasional blog post.";
+export const SITE_AUTHOR = 'Angie';
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Blog', href: '/blog/' },
+];
+
+// Edit social links here; the home page, About page and footer all read this list.
+export const SOCIAL_LINKS = [
+  { label: 'GitHub', href: 'https://github.com/applefell' },
+  { label: 'Instagram', href: 'https://www.instagram.com/apple.fell/' },
+  { label: 'Twitter', href: 'https://twitter.com/Glue_is_Good' },
+  { label: 'YouTube', href: 'https://www.youtube.com/channel/UCfSnAcA-SQIrybnf3dAOo3Q' },
+  { label: 'Last.fm', href: 'https://www.last.fm/user/Apple_Fell' },
+  { label: 'RSS', href: '/rss.xml' },
+];

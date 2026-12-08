@@ -1,0 +1,33 @@
+---
+import { isoDate, postStamp, tagSlug, type Post } from '../lib/content';
+
+interface Props {
+  post: Post;
+  heading?: 'h2' | 'h3';
+}
+const { post, heading: Heading = 'h2' } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const stamp = postStamp(pubDate);
+---
+
+<article class="post-row">
+  <div class="post-meta">
+    <time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time>
+    <span class={`stamp stamp-${stamp.toLowerCase()}`}>{stamp}</span>
+  </div>
+  <div>
+    <Heading class="post-title"><a href={`/blog/${post.id}/`}>{title}</a></Heading>
+    <p>{description}</p>
+    {
+      tags.length > 0 && (
+        <ul class="tags" aria-label="Tags">
+          {tags.map((tag) => (
+            <li>
+              <a href={`/blog/tags/${tagSlug(tag)}/`}>#{tag}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</article>

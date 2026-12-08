@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://applefell.github.io/sitemap-index.xml

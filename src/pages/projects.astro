@@ -1,0 +1,14 @@
+---
+import ProjectCard from '../components/ProjectCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects" description="Things Angie has made.">
+  <h1 class="page-title">Projects</h1>
+  <div class="project-grid">
+    {projects.map((project) => <ProjectCard project={project} full />)}
+  </div>
+</BaseLayout>

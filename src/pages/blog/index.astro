@@ -1,0 +1,27 @@
+---
+import PostCard from '../../components/PostCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, getTags } from '../../lib/content';
+
+const posts = await getPosts();
+const tags = getTags(posts);
+---
+
+<BaseLayout title="Blog" description="Every post, newest first.">
+  <h1 class="page-title">Blog</h1>
+  {
+    tags.length > 0 && (
+      <ul class="tags tag-filter" aria-label="Filter by tag">
+        {tags.map((tag) => (
+          <li>
+            <a href={`/blog/tags/${tag.slug}/`}>
+              #{tag.name} ({tag.posts.length})
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {posts.length === 0 && <p>No posts yet.</p>}
+  {posts.map((post) => <PostCard post={post} />)}
+</BaseLayout>
