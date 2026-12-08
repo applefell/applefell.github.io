@@ -18,5 +18,6 @@ export const SOCIAL_LINKS = [
   { label: 'Twitter', href: 'https://twitter.com/Glue_is_Good' },
   { label: 'YouTube', href: 'https://www.youtube.com/channel/UCfSnAcA-SQIrybnf3dAOo3Q' },
   { label: 'Last.fm', href: 'https://www.last.fm/user/Apple_Fell' },
+  { label: 'Bluesky', href: 'https://bsky.app/profile/applefell.bsky.social' },
   { label: 'RSS', href: '/rss.xml' },
 ];

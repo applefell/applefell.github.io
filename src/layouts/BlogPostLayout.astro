@@ -1,6 +1,5 @@
 ---
 import type { MarkdownHeading } from 'astro';
-import Banner from '../components/Banner.astro';
 import { isoDate, tagSlug, type Post } from '../lib/content';
 import BaseLayout from './BaseLayout.astro';
 
@@ -16,56 +15,58 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 <BaseLayout title={title} description={description} type="article">
-  <article>
+  <article class="post">
     <p class="crumbs">
       <a href="/">home</a> &gt; <a href="/blog/">blog</a> &gt; {post.id}
     </p>
-    <Banner title={title} />
-    <table class="facts">
-      <tbody>
-        <tr>
-          <th scope="row">Posted</th>
-          <td><time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time></td>
-        </tr>
-        {
-          updatedDate && (
-            <tr>
-              <th scope="row">Updated</th>
-              <td>
-                <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time>
-              </td>
-            </tr>
-          )
-        }
-        {
-          tags.length > 0 && (
-            <tr>
-              <th scope="row">Tags</th>
-              <td class="taglist">
-                {tags.map((tag) => (
-                  <a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
-                ))}
-              </td>
-            </tr>
-          )
-        }
-      </tbody>
-    </table>
+    <h1 class="page-title title-rule">{title}</h1>
+    <div class="post-meta">
+      <table class="facts">
+        <tbody>
+          <tr>
+            <th scope="row">Posted</th>
+            <td><time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time></td>
+          </tr>
+          {
+            updatedDate && (
+              <tr>
+                <th scope="row">Updated</th>
+                <td>
+                  <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time>
+                </td>
+              </tr>
+            )
+          }
+          {
+            tags.length > 0 && (
+              <tr>
+                <th scope="row">Tags</th>
+                <td class="taglist">
+                  {tags.map((tag) => (
+                    <a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
+                  ))}
+                </td>
+              </tr>
+            )
+          }
+        </tbody>
+      </table>
 
-    {
-      toc.length > 1 && (
-        <nav class="toc" aria-labelledby="toc-title">
-          <h2 id="toc-title">Contents</h2>
-          <ul>
-            {toc.map((h) => (
-              <li class={`depth-${h.depth}`}>
-                <a href={`#${h.slug}`}>{h.text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )
-    }
+      {
+        toc.length > 1 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <h2 id="toc-title">Contents</h2>
+            <ul>
+              {toc.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+    </div>
 
     <hr />
 

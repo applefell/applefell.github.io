@@ -1,5 +1,4 @@
 ---
-import Banner from '../../components/Banner.astro';
 import IndexTable from '../../components/IndexTable.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPosts, getTags, postRow } from '../../lib/content';
@@ -9,7 +8,7 @@ const tags = getTags(posts);
 ---
 
 <BaseLayout title="Blog" description="Every post, newest first.">
-  <Banner title="Blog" />
+  <h1 class="page-title title-rule">Blog</h1>
   {
     tags.length > 0 && (
       <p class="taglist">
@@ -26,7 +25,7 @@ const tags = getTags(posts);
     posts.length === 0 ? (
       <p>No posts yet.</p>
     ) : (
-      <IndexTable caption="All posts, newest first" groups={[{ rows: posts.map(postRow) }]} />
+      <IndexTable caption="All posts, newest first" rows={posts.map(postRow)} />
     )
   }
   <p class="actions"><a href="/rss.xml">[Subscribe by RSS]</a></p>

@@ -1,12 +1,12 @@
 ---
-import type { IndexGroup } from '../lib/content';
+import type { IndexRow } from '../lib/content';
 
 interface Props {
   caption: string;
-  groups: IndexGroup[];
+  rows: IndexRow[];
   dateLabel?: string;
 }
-const { caption, groups, dateLabel = 'Date' } = Astro.props;
+const { caption, rows, dateLabel = 'Date' } = Astro.props;
 ---
 
 <table class="index">
@@ -18,41 +18,29 @@ const { caption, groups, dateLabel = 'Date' } = Astro.props;
       <th scope="col">Tags</th>
     </tr>
   </thead>
-  {
-    groups.map(({ label, more, rows }) => (
-      <tbody>
-        {label && (
-          <tr class="group">
-            <th colspan="3" scope="colgroup">
-              {label}
-              {more && <a href={more.href}>[{more.text}]</a>}
-            </th>
-          </tr>
-        )}
-        {rows.map((row) => (
-          <tr>
-            <td class="date">
-              <time datetime={row.date}>{row.date}</time>
-              {row.flag && <span class={`flag flag-${row.flag.toLowerCase()}`}>{row.flag}</span>}
-            </td>
-            <td>
-              <a class="title" href={row.href}>{row.title}</a>
-              <span class="note">{row.note}</span>
-              {row.action && (
-                <a class="action" href={row.action.href} aria-label={`${row.action.text} ${row.title}`}>
-                  [{row.action.text}]
-                </a>
-              )}
-            </td>
-            <td class="tagcell">
-              {row.tags.length === 0 && <span class="none">none</span>}
-              {row.tags.map((tag) =>
-                tag.href ? <a href={tag.href}>{tag.name}</a> : <span>{tag.name}</span>,
-              )}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    ))
-  }
+  <tbody>
+    {rows.map((row) => (
+      <tr>
+        <td class="date">
+          <time datetime={row.date}>{row.date}</time>
+          {row.flag && <span class={`flag flag-${row.flag.toLowerCase()}`}>{row.flag}</span>}
+        </td>
+        <td>
+          <a class="title" href={row.href}>{row.title}</a>
+          <span class="note">{row.note}</span>
+          {row.action && (
+            <a class="action" href={row.action.href} aria-label={`${row.action.text} ${row.title}`}>
+              [{row.action.text}]
+            </a>
+          )}
+        </td>
+        <td class="tagcell">
+          {row.tags.length === 0 && <span class="none">none</span>}
+          {row.tags.map((tag) =>
+            tag.href ? <a href={tag.href}>{tag.name}</a> : <span>{tag.name}</span>,
+          )}
+        </td>
+      </tr>
+    ))}
+  </tbody>
 </table>

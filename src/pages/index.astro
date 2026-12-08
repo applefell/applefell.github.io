@@ -13,34 +13,36 @@ const featured = (await getProjects()).filter((p) => p.data.featured).slice(0, 4
 
 <BaseLayout>
   <Banner
-    big
     title={SITE_TITLE}
     tagline="Decided to finally use my domain for more than a minecraft server (⌐■_■)"
   />
 
-  <figure class="print">
-    <Image
-      src={friends}
-      alt="Hanging out with friends in VRChat"
-      widths={[480, 720, 960]}
-      sizes="(max-width: 720px) 90vw, 620px"
-      loading="eager"
-    />
-    <figcaption>Love my friends :3</figcaption>
-  </figure>
+  <div class="home-grid">
+    <figure class="print">
+      <Image
+        src={friends}
+        alt="Hanging out with friends in VRChat"
+        widths={[480, 720, 960]}
+        sizes="(max-width: 700px) 90vw, (max-width: 1199px) 70vw, 660px"
+        loading="eager"
+      />
+      <figcaption>Love my friends :3</figcaption>
+    </figure>
 
-  <hr />
+    <hr />
 
-  <h2>Site index</h2>
-  <IndexTable
-    caption="Recent blog posts and featured projects"
-    groups={[
-      { label: 'Blog posts', more: { href: '/blog/', text: 'all posts' }, rows: posts.map(postRow) },
-      {
-        label: 'Projects',
-        more: { href: '/projects/', text: 'all projects' },
-        rows: featured.map(projectRow),
-      },
-    ]}
-  />
+    <div>
+      <section>
+        <h2>Latest Posts</h2>
+        <IndexTable caption="Latest posts" rows={posts.map(postRow)} />
+        <p class="actions"><a href="/blog/">[all posts]</a></p>
+      </section>
+
+      <section>
+        <h2 class="ochre-rule">Stuff I've Made</h2>
+        <IndexTable caption="Stuff I've made" dateLabel="Year" rows={featured.map(projectRow)} />
+        <p class="actions"><a href="/projects/">[all projects]</a></p>
+      </section>
+    </div>
+  </div>
 </BaseLayout>

@@ -1,5 +1,4 @@
 ---
-import Banner from '../../../components/Banner.astro';
 import IndexTable from '../../../components/IndexTable.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { getPosts, getTags, postRow } from '../../../lib/content';
@@ -15,7 +14,7 @@ const { name, posts } = Astro.props;
 ---
 
 <BaseLayout title={`Posts tagged ${name}`} description={`Every post tagged ${name}.`}>
-  <Banner title={`Tag: ${name}`} />
-  <IndexTable caption={`Posts tagged ${name}`} groups={[{ rows: posts.map(postRow) }]} />
+  <h1 class="page-title title-rule">Posts tagged “{name}”</h1>
+  <IndexTable caption={`Posts tagged ${name}`} rows={posts.map(postRow)} />
   <p class="actions"><a href="/blog/">[All posts]</a></p>
 </BaseLayout>

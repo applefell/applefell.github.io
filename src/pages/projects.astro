@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import Banner from '../components/Banner.astro';
 import IndexTable from '../components/IndexTable.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getProjects, projectRow } from '../lib/content';
@@ -11,28 +10,30 @@ const projects = await Promise.all(
 ---
 
 <BaseLayout title="Projects" description="Things Angie has made.">
-  <Banner title="Projects" />
+  <h1 class="page-title title-slab">Projects</h1>
   <IndexTable
     caption="All projects"
     dateLabel="Year"
-    groups={[{ rows: projects.map(({ project }) => projectRow(project)) }]}
+    rows={projects.map(({ project }) => projectRow(project))}
   />
 
-  {
-    projects.map(({ project: { id, data }, Content }) => (
-      <article class="entry" id={id}>
-        <h2>{data.title}</h2>
-        <div class="entry-body prose">
-          <p class="meta">
-            {[data.year, ...data.tags].join(' / ')}
-          </p>
-          <Content />
-          <p class="actions">
-            {data.liveUrl && <a href={data.liveUrl}>[View {data.title}]</a>}
-            {data.repoUrl && <a href={data.repoUrl}>[Source code for {data.title}]</a>}
-          </p>
-        </div>
-      </article>
-    ))
-  }
+  <div class="entries">
+    {
+      projects.map(({ project: { id, data }, Content }) => (
+        <article class="entry" id={id}>
+          <h2>{data.title}</h2>
+          <div class="entry-body prose">
+            <p class="meta">
+              {[data.year, ...data.tags].join(' / ')}
+            </p>
+            <Content />
+            <p class="actions">
+              {data.liveUrl && <a href={data.liveUrl}>[View {data.title}]</a>}
+              {data.repoUrl && <a href={data.repoUrl}>[Source code for {data.title}]</a>}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
 </BaseLayout>

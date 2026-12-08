@@ -1,32 +1,24 @@
 ---
-// 88x31 buttons, drawn inline so none of them can ever turn into a broken image.
+// 88x31 buttons served from public/badges/. File names are case-sensitive.
 const badges = [
-  { top: 'APPLEFELL', bottom: 'NODE', bg: '#581c87', block: '#e09f3e', fg: '#eae6df' },
-  { top: 'MADE WITH', bottom: 'ASTRO', bg: '#0b0a0e', block: '#9333ea', fg: '#eae6df', href: 'https://astro.build' },
-  { top: 'RSS 2.0', bottom: 'FEED', bg: '#e09f3e', block: '#0b0a0e', fg: '#0b0a0e', href: '/rss.xml' },
-  { top: 'NO JS', bottom: 'NEEDED', bg: '#eae6df', block: '#6b21a8', fg: '#0b0a0e' },
+  { file: 'arizona.gif', alt: 'Powered by AriZona Green Tea' },
+  { file: 'Bluesky.gif', alt: 'Bluesky', href: 'https://bsky.app/profile/applefell.bsky.social' },
+  { file: 'cheezit.gif', alt: 'Built by eating Cheez-It' },
+  { file: 'endeavouros.png', alt: 'EndeavourOS' },
+  { file: 'hair.gif',alt: 'There are no bad hair days on the internet' },
+  { file: 'hash_now.gif', alt: 'Legalise it now!' },
+  { file: 'Pirate.gif', alt: 'Pirate' },
+  { file: 'RSS.gif', alt: 'RSS feed', href: '/rss.xml' },
+  { file: 'transnow2.gif', alt: 'Trans rights now!' },
+  { file: 'upallnight.gif', alt: 'Up all night' },
 ];
 ---
 
 <ul class="badges">
   {
-    badges.map(({ top, bottom, bg, block, fg, href }) => {
-      const Tag = href ? 'a' : 'span';
-      return (
-        <li>
-          <Tag href={href}>
-            <svg width="88" height="31" viewBox="0 0 88 31" role="img" aria-label={`${top} ${bottom}`}>
-              <rect width="88" height="31" fill={bg} />
-              <path d="M0 0 H24 L14 31 H0 Z" fill={block} />
-              <rect x="0.5" y="0.5" width="87" height="30" fill="none" stroke="#a855f7" />
-              <g fill={fg} font-family="'Courier New', monospace" font-weight="700" font-size="10">
-                <text x="27" y="13" textLength="56" lengthAdjust="spacingAndGlyphs">{top}</text>
-                <text x="27" y="25" textLength="56" lengthAdjust="spacingAndGlyphs">{bottom}</text>
-              </g>
-            </svg>
-          </Tag>
-        </li>
-      );
+    badges.map(({ file, alt, href }) => {
+      const img = <img src={`/badges/${file}`} width="88" height="31" alt={alt} loading="lazy" />;
+      return <li>{href ? <a href={href}>{img}</a> : img}</li>;
     })
   }
 </ul>

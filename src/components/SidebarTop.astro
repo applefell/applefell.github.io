@@ -1,6 +1,5 @@
 ---
-import { NAV_LINKS, SITE_TITLE } from '../consts';
-import Emblem from './Emblem.astro';
+import { NAV_LINKS } from '../consts';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -8,8 +7,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
 <div class="side-top">
   <a class="brand" href="/">
-    <Emblem />
-    <span>{SITE_TITLE}</span>
+    <span aria-hidden="true">&gt;</span>
+    applefell
   </a>
   <nav aria-label="Main">
     <ul class="menu">

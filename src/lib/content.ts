@@ -60,12 +60,6 @@ export interface IndexRow {
   action?: { href: string; text: string };
 }
 
-export interface IndexGroup {
-  label?: string;
-  more?: { href: string; text: string };
-  rows: IndexRow[];
-}
-
 export function postRow(post: Post): IndexRow {
   const stamp = postStamp(post.data.pubDate);
   return {

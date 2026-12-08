@@ -54,7 +54,8 @@ body {
     'top main'
     'extra main'
     'foot foot';
-  max-width: 930px;
+  max-width: 1600px;
+  min-height: calc(100vh - 28px);
   margin: 0 auto;
   background: var(--surface);
   border: 6px double var(--purple-hi);
@@ -96,12 +97,8 @@ h3 {
 }
 
 h2 {
-  margin: 14px 0 8px;
-  padding: 3px 8px;
-  background: var(--purple-deep);
-  border-left: 10px solid var(--ochre);
-  font-size: 1.25rem;
-  text-transform: uppercase;
+  margin: 18px 0 8px;
+  font-size: 1.4rem;
 }
 
 h3 {
@@ -177,29 +174,26 @@ a:hover {
 .brand,
 .brand:visited {
   display: block;
-  border: 3px solid var(--paper);
-  color: var(--paper);
+  padding: 10px 8px;
+  background: var(--purple-deep);
+  border: 3px solid var(--purple-hi);
+  color: #fff;
+  font: 700 1.3rem/1.2 var(--mono);
   text-decoration: none;
-  text-align: center;
 }
 
 .brand span {
-  display: block;
-  padding: 4px;
-  border-top: 3px solid var(--paper);
-  font: 1.05rem/1.2 var(--display);
-  text-transform: uppercase;
+  margin-right: 1ch;
+  color: var(--ochre);
 }
 
-.brand:hover span {
+.brand:hover {
   background: var(--paper);
   color: var(--ink);
 }
 
-.emblem {
-  display: block;
-  width: 100%;
-  height: auto;
+.brand:hover span {
+  color: var(--purple-mid);
 }
 
 .menu,
@@ -267,38 +261,8 @@ a:hover {
 .box h2 {
   margin: 0;
   padding: 2px 6px;
-  border: 0;
+  background: var(--purple-deep);
   font: 700 0.8125rem/1.5 var(--mono);
-}
-
-.status {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0 8px;
-  margin: 0;
-  padding: 6px;
-}
-
-.status dt {
-  color: var(--muted);
-}
-
-.status dd {
-  margin: 0;
-}
-
-.status .online {
-  color: var(--ochre);
-  font-weight: 700;
-}
-
-.status .online::after {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-left: 6px;
-  background: currentColor;
 }
 
 .badges {
@@ -306,17 +270,21 @@ a:hover {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  padding: 8px 4px;
 }
 
-.badges a,
-.badges span,
-.badges svg {
+.badges img {
   display: block;
+  image-rendering: pixelated;
+}
+
+.badges a {
+  display: block;
+  text-decoration: none;
 }
 
 .badges a:hover {
-  outline: 2px solid var(--paper);
+  background: none;
+  outline: 2px solid var(--ochre);
 }
 
 .social {
@@ -328,118 +296,75 @@ a:hover {
   color: var(--ochre);
 }
 
-/* ---------- Banner: black, purple slab, ochre diagonal ---------- */
+/* ---------- Page titles: plain type, each section marked a bit differently ---------- */
+.page-title {
+  margin: 4px 0 14px;
+  font-size: 2.4rem;
+  line-height: 1.05;
+}
+
+.title-double {
+  padding-bottom: 6px;
+  border-bottom: 4px double var(--purple-hi);
+}
+
+.title-slab {
+  width: fit-content;
+  padding-right: 28px;
+  border-bottom: 8px solid var(--ochre);
+}
+
+.title-rule {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--purple);
+}
+
+.title-404 {
+  margin-bottom: 4px;
+  color: var(--ochre);
+  font-size: 6rem;
+  text-shadow: 5px 5px 0 var(--purple-deep);
+}
+
+/* ---------- Home masthead ---------- */
 .banner {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin-bottom: 12px;
-  padding: 14px 70px 18px 14px;
-  background: var(--ink);
-  border: 3px solid var(--paper);
-}
-
-.banner-art > span {
-  position: absolute;
-  z-index: -1;
-}
-
-.banner-slab {
-  inset: 0;
-  background: var(--purple-mid);
-  clip-path: polygon(0 0, 88% 0, 72% 100%, 0 100%);
-}
-
-.banner-strip {
-  top: -50%;
-  bottom: -50%;
-  right: 12%;
-  width: 22px;
-  background: var(--ochre);
-  box-shadow: 30px 0 0 -7px var(--paper);
-  transform: rotate(24deg);
+  margin-bottom: 14px;
+  background: var(--purple-deep);
+  border-top: 8px solid var(--purple-hi);
+  border-bottom: 4px double var(--paper);
 }
 
 .banner h1 {
   margin: 0;
+  padding: 16px 16px 12px;
   color: #fff;
-  font-size: 1.9rem;
-  line-height: 1.05;
-  text-transform: uppercase;
-  text-shadow: 3px 3px 0 var(--ink);
-}
-
-.banner-big {
-  min-height: 190px;
-  padding: 22px 140px 18px 18px;
-}
-
-.banner-big h1 {
-  max-width: 9em;
   font-size: 3.25rem;
-  line-height: 0.98;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
-.banner-big p {
-  display: inline-block;
-  max-width: 38ch;
-  margin: 14px 0 0;
-  padding: 4px 10px;
-  background: var(--paper);
-  color: var(--ink);
-  font: 700 0.875rem/1.4 var(--mono);
+.banner p {
+  margin: 0;
+  padding: 6px 16px;
+  background: var(--ink);
+  border-top: 2px solid var(--paper);
+  font: 700 0.875rem/1.5 var(--mono);
 }
 
-.banner-stamp {
-  right: 14px;
-  bottom: 14px;
-  z-index: 0 !important;
-  display: grid;
-  place-content: center;
-  width: 82px;
-  height: 82px;
-  border: 4px double var(--purple-deep);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--purple-deep);
-  font: 1.15rem/1.05 var(--display);
-  text-align: center;
-  transform: rotate(-13deg);
-}
-
-/* ---------- Collage print ---------- */
+/* ---------- Home photo ---------- */
 .print {
-  position: relative;
-  margin: 22px 10px 24px 6px;
-  padding: 8px;
-  background: var(--paper);
-  outline: 5px solid var(--purple);
-  box-shadow: 12px 12px 0 var(--purple-deep);
-  transform: rotate(-1.2deg);
-}
-
-.print::before {
-  content: '';
-  position: absolute;
-  top: -14px;
-  left: -16px;
-  width: 80px;
-  height: 22px;
-  background: var(--ochre);
-  transform: rotate(-32deg);
+  margin: 0 0 14px;
 }
 
 .print img {
   width: 100%;
-  border: 2px solid var(--ink);
+  border: 3px solid var(--purple);
 }
 
 .print figcaption {
-  margin-top: 8px;
-  padding: 4px 10px;
-  background: var(--ink);
-  border-left: 28px solid var(--purple);
-  font: 700 0.95rem/1.4 var(--mono);
+  margin-top: 6px;
+  color: var(--muted);
+  font: 0.875rem/1.5 var(--mono);
 }
 
 /* ---------- Tables ---------- */
@@ -467,18 +392,7 @@ td {
   text-transform: uppercase;
 }
 
-.index .group th {
-  background: var(--ink);
-  color: var(--ochre);
-  font: 700 0.875rem/1.4 var(--mono);
-}
-
-.group a {
-  float: right;
-  font-weight: 400;
-}
-
-.index tbody tr:not(.group):nth-child(odd) {
+.index tbody tr:nth-child(odd) {
   background: #1b1723;
 }
 
@@ -551,6 +465,21 @@ td {
   font: 700 0.8125rem/1.7 var(--mono);
 }
 
+/* Only the home page section headings get a heavy rule */
+.home-grid h2 {
+  margin-top: 14px;
+  padding-bottom: 3px;
+  border-bottom: 4px solid var(--purple);
+}
+
+.home-grid section + section h2 {
+  margin-top: 24px;
+}
+
+.home-grid h2.ochre-rule {
+  border-bottom-color: var(--ochre);
+}
+
 /* ---------- Posts and project entries ---------- */
 .crumbs {
   font: 0.8125rem/1.5 var(--mono);
@@ -566,6 +495,7 @@ td {
 
 .toc h2 {
   margin: 0 0 4px;
+  font: 700 0.875rem/1.5 var(--mono);
 }
 
 .toc ul {
@@ -579,6 +509,11 @@ td {
 
 .prose :is(p, ul, ol, blockquote) {
   max-width: 72ch;
+}
+
+.prose h2 {
+  padding-bottom: 2px;
+  border-bottom: 1px dashed var(--rule);
 }
 
 .prose img {
@@ -615,7 +550,10 @@ td {
 }
 
 .entry h2 {
-  margin: 0;
+  margin: 0 10px;
+  padding: 8px 0 4px;
+  border-bottom: 1px dashed var(--purple);
+  color: var(--ochre);
 }
 
 .entry-body {
@@ -667,6 +605,104 @@ td {
   color: var(--muted);
 }
 
+.foot .badges {
+  margin-top: 8px;
+  padding-top: 10px;
+  padding-bottom: 2px;
+  border-top: 1px dashed var(--rule);
+}
+
+/* ---------- Wide screens: use the width with columns, not longer lines ---------- */
+@media (min-width: 1200px) {
+  main {
+    padding: 16px 20px 22px;
+  }
+
+  .banner h1 {
+    padding: 24px 24px 18px;
+    font-size: 4.25rem;
+  }
+
+  .banner p {
+    padding: 8px 24px;
+  }
+
+  /* Home: photo beside the posts and projects */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+  }
+
+  .home-grid > hr {
+    display: none;
+  }
+
+  .home-grid h2 {
+    margin-top: 10px;
+  }
+
+  /* Line the photo up with the first heading */
+  .print {
+    margin-top: 10px;
+  }
+
+  /* About: bio with the links off to the side */
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 72ch) minmax(200px, 1fr);
+    align-items: start;
+    column-gap: 40px;
+  }
+
+  .about-grid h2 {
+    margin-top: 0;
+  }
+
+  /* Projects: entries side by side */
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .entry {
+    margin-top: 0;
+  }
+
+  /* Posts: reading column with the post details in a rail */
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+  }
+
+  .post > :is(.crumbs, .page-title) {
+    grid-column: 1 / -1;
+  }
+
+  .post > .post-meta {
+    grid-area: 3 / 2;
+    align-self: start;
+  }
+
+  .post > .prose {
+    grid-area: 3 / 1;
+  }
+
+  .post > hr {
+    display: none;
+  }
+
+  /* Photos may run wider than the text measure, up to their own 960px */
+  .post .prose p:has(> img) {
+    max-width: 960px;
+  }
+}
+
 /* ---------- Narrow screens: one column, menu on top, boxes below ---------- */
 @media (max-width: 700px) {
   body {
@@ -677,6 +713,7 @@ td {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas: 'top' 'main' 'extra' 'foot';
+    min-height: 0;
     border-width: 4px;
   }
 
@@ -688,25 +725,6 @@ td {
   .side-top {
     padding-bottom: 10px;
     border-bottom: 3px solid var(--purple);
-  }
-
-  .brand {
-    display: flex;
-    align-items: stretch;
-    text-align: left;
-  }
-
-  .emblem {
-    width: 64px;
-  }
-
-  .brand span {
-    flex: 1;
-    align-content: center;
-    padding: 4px 12px;
-    border-top: 0;
-    border-left: 3px solid var(--paper);
-    font-size: 1.35rem;
   }
 
   .menu {
@@ -741,16 +759,16 @@ td {
     border-top: 3px solid var(--purple);
   }
 
-  .banner {
-    padding-right: 40px;
-  }
-
-  .banner-big {
-    padding: 16px 16px 108px;
-  }
-
-  .banner-big h1 {
+  .banner h1 {
     font-size: 2.5rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .title-404 {
+    font-size: 4.5rem;
   }
 
   th,
