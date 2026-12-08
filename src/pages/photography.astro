@@ -1,0 +1,153 @@
+---
+import { getImage, Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPhotosByMedium, isoDate, type Photo } from '../lib/content';
+
+// Longest edge of the full-size view, so camera originals aren't served as-is.
+const FULL_EDGE = 2400;
+// Thumbnails at the top of the page, which shouldn't wait for lazy loading.
+const EAGER_COUNT = 4;
+
+const photos = await getPhotosByMedium();
+
+async function frame({ data }: Photo) {
+  const { width, height } = data.image;
+  const scale = Math.min(1, FULL_EDGE / Math.max(width, height));
+  const full = await getImage({ src: data.image, width: Math.round(width * scale) });
+  const details = [data.camera, data.filmStock, data.date && isoDate(data.date)].filter(Boolean);
+  return { data, full: full.src, details };
+}
+
+const sections = await Promise.all(
+  (['film', 'digital'] as const).map(async (id) => ({
+    id,
+    name: id === 'film' ? 'Film' : 'Digital',
+    frames: await Promise.all(photos[id].map(frame)),
+  })),
+);
+
+const filters = [
+  { id: 'all', name: 'All', count: photos.film.length + photos.digital.length },
+  ...sections.map(({ id, name, frames }) => ({ id, name, count: frames.length })),
+];
+---
+
+<BaseLayout title="Photography" description="Angie's film and digital photos.">
+  <h1 class="page-title title-frame">Photography</h1>
+  {/* Hidden until the script runs: without JavaScript both sections just show. */}
+  <div class="filters" role="group" aria-label="Filter photos by medium" hidden>
+    {
+      filters.map(({ id, name, count }) => (
+        <button type="button" data-filter={id} aria-pressed={id === 'all' ? 'true' : 'false'}>
+          [{name} ({count})]
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    sections.map(({ id, name, frames }, section) => (
+      <section class={`roll roll-${id}`} id={id} aria-labelledby={`${id}-heading`}>
+        <h2 id={`${id}-heading`}>{name}</h2>
+        {frames.length === 0 ? (
+          <p class="roll-empty">No {id} photos up yet. Check back later.</p>
+        ) : (
+          <ul class="sheet">
+            {frames.map(({ data, full, details }, index) => (
+              <li>
+                <figure>
+                  <a class="shot" href={full} data-title={data.title}>
+                    <Image
+                      src={data.image}
+                      alt={data.alt}
+                      width={Math.min(480, data.image.width)}
+                      widths={[240, 360, 480, 720]}
+                      sizes="(max-width: 700px) 90vw, 360px"
+                      loading={section === 0 && index < EAGER_COUNT ? 'eager' : 'lazy'}
+                    />
+                    <span class="sr-only">(view full size)</span>
+                  </a>
+                  <figcaption>
+                    <strong>{data.title}</strong>
+                    {data.caption && <span>{data.caption}</span>}
+                    {details.length > 0 && <span class="meta">{details.join(' / ')}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+
+  <dialog class="viewer" aria-labelledby="viewer-title">
+    <form method="dialog">
+      <p id="viewer-title"></p>
+      <button>Close</button>
+    </form>
+    <img alt="" />
+  </dialog>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = bar.querySelectorAll('button');
+  const rolls = document.querySelectorAll<HTMLElement>('.roll');
+
+  const isMedium = (value: string | null) => value === 'film' || value === 'digital';
+  const hashMedium = () => location.hash.slice(1);
+
+  function show(filter: string) {
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+    }
+    for (const roll of rolls) roll.hidden = filter !== 'all' && roll.id !== filter;
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter!;
+      show(filter);
+      // The hash now carries the choice, so drop ?medium= to keep the two from disagreeing.
+      const url = new URL(location.href);
+      url.searchParams.delete('medium');
+      url.hash = filter === 'all' ? '' : filter;
+      history.replaceState(history.state, '', url);
+    });
+  }
+
+  // Other hashes, such as the skip link's #main, leave the filter alone.
+  window.addEventListener('hashchange', () => {
+    if (isMedium(hashMedium())) show(hashMedium());
+  });
+
+  const query = new URLSearchParams(location.search).get('medium');
+  if (isMedium(hashMedium())) show(hashMedium());
+  else if (isMedium(query)) show(query!);
+  bar.hidden = false;
+
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const image = viewer.querySelector('img')!;
+  const title = viewer.querySelector('#viewer-title')!;
+
+  // Without JavaScript each thumbnail is still a plain link to the full image.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.shot')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img')!.alt;
+      title.textContent = link.dataset.title!;
+      viewer.showModal();
+    });
+  }
+
+  // The dialog has no padding, so a click that lands on it came from the backdrop.
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+
+  // Drop the old picture so it doesn't flash when the next one opens.
+  viewer.addEventListener('close', () => image.removeAttribute('src'));
+</script>

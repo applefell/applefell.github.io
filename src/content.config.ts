@@ -28,4 +28,19 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+const photos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/photos' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      image: image(),
+      alt: z.string(),
+      medium: z.enum(['film', 'digital']),
+      date: z.coerce.date().optional(),
+      camera: z.string().optional(),
+      filmStock: z.string().optional(),
+      caption: z.string().optional(),
+    }),
+});
+
+export const collections = { blog, projects, photos };

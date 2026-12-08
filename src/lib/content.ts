@@ -15,6 +15,21 @@ export async function getProjects() {
   );
 }
 
+export type Photo = CollectionEntry<'photos'>;
+
+/** Photos split by medium, newest first. Undated ones go last, ordered by title. */
+export async function getPhotosByMedium(): Promise<Record<Photo['data']['medium'], Photo[]>> {
+  const photos = (await getCollection('photos')).sort(
+    (a, b) =>
+      (b.data.date?.valueOf() ?? -Infinity) - (a.data.date?.valueOf() ?? -Infinity) ||
+      a.data.title.localeCompare(b.data.title),
+  );
+  return {
+    film: photos.filter(({ data }) => data.medium === 'film'),
+    digital: photos.filter(({ data }) => data.medium === 'digital'),
+  };
+}
+
 /** URL-safe form of a tag, so "C#" and "Game Dev" make working addresses. */
 export function tagSlug(tag: string): string {
   return tag

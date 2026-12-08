@@ -8,6 +8,7 @@ export const NAV_LINKS = [
   { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'Photography', href: '/photography/' },
   { label: 'RSS', href: '/rss.xml' },
 ];
 

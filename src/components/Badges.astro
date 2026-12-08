@@ -1,23 +1,36 @@
 ---
-// 88x31 buttons served from public/badges/. File names are case-sensitive.
+import { Image } from 'astro:assets';
+import arizona from '../assets/badges/arizona.gif';
+import bluesky from '../assets/badges/Bluesky.gif';
+import cheezit from '../assets/badges/cheezit.gif';
+import endeavouros from '../assets/badges/endeavouros.png';
+import hair from '../assets/badges/hair.gif';
+import hashNow from '../assets/badges/hash_now.gif';
+import pirate from '../assets/badges/Pirate.gif';
+import rss from '../assets/badges/RSS.gif';
+import transnow2 from '../assets/badges/transnow2.gif';
+import upallnight from '../assets/badges/upallnight.gif';
+
+// 88x31 buttons. File names are case-sensitive.
 const badges = [
-  { file: 'arizona.gif', alt: 'Powered by AriZona Green Tea' },
-  { file: 'Bluesky.gif', alt: 'Bluesky', href: 'https://bsky.app/profile/applefell.bsky.social' },
-  { file: 'cheezit.gif', alt: 'Built by eating Cheez-It' },
-  { file: 'endeavouros.png', alt: 'EndeavourOS' },
-  { file: 'hair.gif',alt: 'There are no bad hair days on the internet' },
-  { file: 'hash_now.gif', alt: 'Legalise it now!' },
-  { file: 'Pirate.gif', alt: 'Pirate' },
-  { file: 'RSS.gif', alt: 'RSS feed', href: '/rss.xml' },
-  { file: 'transnow2.gif', alt: 'Trans rights now!' },
-  { file: 'upallnight.gif', alt: 'Up all night' },
+  { src: arizona, alt: 'Powered by AriZona Green Tea' },
+  { src: bluesky, alt: 'Bluesky', href: 'https://bsky.app/profile/applefell.bsky.social' },
+  { src: cheezit, alt: 'Built by eating Cheez-It' },
+  { src: endeavouros, alt: 'EndeavourOS' },
+  { src: hair, alt: 'There are no bad hair days on the internet' },
+  { src: hashNow, alt: 'Legalise it now!' },
+  { src: pirate, alt: 'Pirate' },
+  { src: rss, alt: 'RSS feed', href: '/rss.xml' },
+  { src: transnow2, alt: 'Trans rights now!' },
+  { src: upallnight, alt: 'Up all night' },
 ];
 ---
 
 <ul class="badges">
   {
-    badges.map(({ file, alt, href }) => {
-      const img = <img src={`/badges/${file}`} width="88" height="31" alt={alt} loading="lazy" />;
+    badges.map(({ src, alt, href }) => {
+      // Keep each file's own format: Astro would otherwise convert them all to WebP.
+      const img = <Image src={src} alt={alt} format={src.format} />;
       return <li>{href ? <a href={href}>{img}</a> : img}</li>;
     })
   }
