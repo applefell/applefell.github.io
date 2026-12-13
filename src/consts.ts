@@ -1,6 +1,6 @@
 export const SITE_TITLE = "Angie's Silly Site";
 export const SITE_DESCRIPTION =
-  "angie's corner of the internet — games, code, VR, music, and random blog posts.";
+  "angie's corner of the internet: games, code, VR, music, and random blog posts.";
 export const SITE_AUTHOR = 'Angie';
 
 export const NAV_LINKS = [
@@ -26,5 +26,5 @@ export const SOCIAL_LINKS = [
 // The sidebar's "Currently" box. Edit a value, or add a line to add a row, e.g.
 // { label: 'Playing', value: 'Game name' },
 export const CURRENTLY: { label: string; value: string }[] = [
-  { label: 'Listening to', value: 'NITROUS — Don Toliver' },
+  { label: 'Listening to', value: 'NITROUS - Don Toliver' },
 ];

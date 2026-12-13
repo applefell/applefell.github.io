@@ -14,7 +14,7 @@ const { name, posts } = Astro.props;
 ---
 
 <BaseLayout title={`Posts tagged ${name}`} description={`Every post tagged ${name}.`}>
-  <h1 class="page-title">Posts tagged “{name}”</h1>
+  <h1 class="page-title">Posts tagged #{name}</h1>
   <IndexTable caption={`Posts tagged ${name}`} rows={posts.map(postRow)} />
   <p class="actions"><a href="/blog/">&larr; all posts</a></p>
 </BaseLayout>

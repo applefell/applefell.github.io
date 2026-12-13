@@ -8,4 +8,4 @@ embedUrl: "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tra
 listenUrl: "https://on.soundcloud.com/M9bSfKIgopzgO2VUMm"
 ---
 
-Started working on this back in January 2025 — it's an untitled flip of "Talking Less" by Tyler Humble. Still a work in progress!
+Started working on this back in January 2025. It's an untitled flip of "Talking Less" by Tyler Humble, still a work in progress!
