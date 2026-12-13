@@ -24,17 +24,11 @@
   box-sizing: border-box;
 }
 
-/* Tiled pixel grid behind the frame */
+/* Tiny crosshair tile behind the frame */
 html {
   background-color: var(--bg);
-  background-image:
-    linear-gradient(#a855f714 1px, transparent 1px),
-    linear-gradient(90deg, #a855f714 1px, transparent 1px),
-    linear-gradient(90deg, #a855f726 2px, transparent 2px);
-  background-size:
-    16px 16px,
-    16px 16px,
-    64px 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 9v6M9 12h6' stroke='%23a855f7' stroke-opacity='0.22' stroke-width='1' shape-rendering='crispEdges'/%3E%3C/svg%3E");
+  background-size: 24px 24px;
 }
 
 body {
@@ -54,11 +48,12 @@ body {
     'top main'
     'extra main'
     'foot foot';
-  max-width: 1600px;
-  min-height: calc(100vh - 28px);
+  max-width: 1240px;
+  min-height: 620px;
   margin: 0 auto;
   background: var(--surface);
-  border: 6px double var(--purple-hi);
+  border: 3px solid var(--purple-hi);
+  box-shadow: 6px 6px 0 var(--purple-deep);
 }
 
 .side-top,
@@ -196,6 +191,16 @@ a:hover {
   color: var(--purple-mid);
 }
 
+.brand::after {
+  content: '_';
+  margin-left: 2px;
+  color: var(--ochre);
+}
+
+.brand:hover::after {
+  color: var(--purple-mid);
+}
+
 .menu,
 .social,
 .badges {
@@ -287,6 +292,10 @@ a:hover {
   outline: 2px solid var(--ochre);
 }
 
+.badges li:hover {
+  transform: translateY(-2px);
+}
+
 .social {
   padding: 6px;
 }
@@ -315,66 +324,112 @@ a:hover {
   border-top: 1px dashed var(--rule);
 }
 
-/* ---------- Page titles: plain type, each section marked a bit differently ---------- */
+.side-shot {
+  display: block;
+  padding: 6px;
+  text-decoration: none;
+}
+
+.side-shot img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 2px solid var(--purple);
+}
+
+.side-shot span {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.75rem;
+}
+
+.side-shot:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ---------- Page titles ---------- */
 .page-title {
+  display: inline-block;
   margin: 4px 0 14px;
-  font-size: 2.4rem;
+  padding: 0 20px 6px 0;
+  border-bottom: 6px solid var(--ochre);
+  font-size: 2.2rem;
   line-height: 1.05;
-}
-
-.title-double {
-  padding-bottom: 6px;
-  border-bottom: 4px double var(--purple-hi);
-}
-
-.title-slab {
-  width: fit-content;
-  padding-right: 28px;
-  border-bottom: 8px solid var(--ochre);
-}
-
-.title-rule {
-  padding-bottom: 6px;
-  border-bottom: 3px solid var(--purple);
-}
-
-.title-frame {
-  width: fit-content;
-  max-width: 100%;
-  padding: 6px 12px;
-  border: 3px solid var(--ochre);
+  text-transform: uppercase;
 }
 
 .title-404 {
+  display: block;
   margin-bottom: 4px;
+  padding: 0;
+  border-bottom: 0;
   color: var(--ochre);
-  font-size: 6rem;
+  font-size: 5.5rem;
   text-shadow: 5px 5px 0 var(--purple-deep);
 }
 
 /* ---------- Home masthead ---------- */
 .banner {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   background: var(--purple-deep);
-  border-top: 8px solid var(--purple-hi);
-  border-bottom: 4px double var(--paper);
+  border-left: 10px solid var(--ochre);
+  border-top: 3px solid var(--purple-hi);
+  border-bottom: 3px solid var(--paper);
 }
 
 .banner h1 {
   margin: 0;
-  padding: 16px 16px 12px;
+  padding: 12px 16px 10px;
   color: #fff;
-  font-size: 3.25rem;
+  font-size: 2.4rem;
   line-height: 1;
   text-transform: uppercase;
 }
 
-.banner p {
-  margin: 0;
-  padding: 6px 16px;
+.ticker {
+  overflow: hidden;
   background: var(--ink);
   border-top: 2px solid var(--paper);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 6px 0;
   font: 700 0.875rem/1.5 var(--mono);
+  white-space: nowrap;
+}
+
+.ticker-group {
+  display: flex;
+}
+
+.ticker-group span {
+  padding-right: 1.25rem;
+}
+
+.ticker-track [aria-hidden='true'] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    padding-inline: 16px;
+    white-space: normal;
+  }
+}
+
+.home-intro {
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--ochre);
+  background: var(--ink);
+}
+
+.home-intro p {
+  margin: 0;
 }
 
 /* ---------- Home photo ---------- */
@@ -393,53 +448,34 @@ a:hover {
   font: 0.875rem/1.5 var(--mono);
 }
 
-/* ---------- Tables ---------- */
-table {
-  width: 100%;
-  margin: 0 0 12px;
-  border-collapse: collapse;
+/* ---------- Index lists ---------- */
+.index-list {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--purple);
 }
 
-th,
-td {
-  padding: 4px 7px;
-  border: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
+.index-list li {
+  padding: 8px 6px;
+  border-bottom: 1px dashed var(--rule);
 }
 
-.index {
-  border: 3px solid var(--purple);
+.index-list li:nth-child(odd) {
+  background: #17141f;
 }
 
-.index thead th {
-  background: var(--purple-deep);
-  font: 700 0.8125rem/1.4 var(--mono);
-  text-transform: uppercase;
-}
-
-.index tbody tr:nth-child(odd) {
-  background: #1b1723;
-}
-
-.date,
-.tagcell {
-  font: 0.8125rem/1.5 var(--mono);
+.index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .date {
-  width: 1%;
+  font: 0.8125rem/1.5 var(--mono);
+  color: var(--ochre);
   white-space: nowrap;
-}
-
-.tagcell {
-  width: 22%;
-  color: var(--muted);
-  overflow-wrap: normal;
-}
-
-.tagcell > * {
-  display: block;
 }
 
 .title {
@@ -448,8 +484,17 @@ td {
 
 .note {
   display: block;
+  margin-top: 2px;
   font-size: 0.8125rem;
   color: var(--muted);
+}
+
+.index-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  font: 0.75rem/1.4 var(--mono);
 }
 
 .action,
@@ -459,36 +504,24 @@ td {
 
 .actions a,
 .taglist a {
-  margin-right: 8px;
+  margin-right: 10px;
 }
 
-.flag {
-  display: block;
-  width: fit-content;
-  margin-top: 2px;
-  padding: 0 3px;
-  border: 1px solid var(--muted);
+.taglist {
+  font: 0.8125rem/1.5 var(--mono);
+}
+
+.post-meta {
+  margin: 0 0 14px;
+  padding: 6px 10px;
+  border-left: 4px solid var(--purple);
+  background: var(--ink);
+  font: 0.8125rem/1.6 var(--mono);
   color: var(--muted);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
 }
 
-.flag-new {
-  border-color: var(--ochre);
-  background: var(--ochre);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.facts {
-  border: 2px solid var(--purple);
-}
-
-.facts th {
-  width: 1%;
-  white-space: nowrap;
-  background: var(--purple-deep);
-  font: 700 0.8125rem/1.7 var(--mono);
+.post-meta .taglist {
+  margin-left: 10px;
 }
 
 /* Only the home page section headings get a heavy rule */
@@ -584,6 +617,17 @@ td {
 
 .entry-body {
   padding: 8px 10px 0;
+}
+
+.entry-body audio,
+.entry-body .embed {
+  display: block;
+  width: 100%;
+  margin: 8px 0 10px;
+}
+
+.entry-body .embed {
+  border: 2px solid var(--purple);
 }
 
 .meta {
@@ -753,9 +797,25 @@ td {
 
 .viewer img {
   max-width: 100%;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh - 120px);
   width: auto;
   margin: 0 auto;
+}
+
+.viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viewer-meta {
+  padding: 6px 8px;
+  border-top: 1px dashed var(--rule);
+  font: 0.8125rem/1.5 var(--mono);
+}
+
+.viewer-meta p + p {
+  margin-top: 2px;
 }
 
 html:has(.viewer[open]) {
@@ -788,19 +848,65 @@ html:has(.viewer[open]) {
   border-top: 1px dashed var(--rule);
 }
 
+.about-side {
+  margin-top: 18px;
+}
+
+.home-shots {
+  margin-top: 20px;
+}
+
+.home-shots h2 {
+  margin: 0 0 10px;
+  padding-bottom: 3px;
+  border-bottom: 4px solid var(--purple);
+}
+
+.shot-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.shot-strip li {
+  border: 2px solid var(--purple);
+  background: var(--ink);
+}
+
+.shot-strip .shot {
+  text-decoration: none;
+}
+
+.shot-strip .shot span {
+  display: block;
+  margin-top: 4px;
+  font: 700 0.75rem/1.4 var(--mono);
+  color: var(--paper);
+}
+
+.shot-strip .shot:hover span {
+  color: var(--ink);
+}
+
 /* ---------- Wide screens: use the width with columns, not longer lines ---------- */
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
+  .shot-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   main {
     padding: 16px 20px 22px;
   }
 
   .banner h1 {
-    padding: 24px 24px 18px;
-    font-size: 4.25rem;
+    padding: 16px 20px 12px;
+    font-size: 2.75rem;
   }
 
-  .banner p {
-    padding: 8px 24px;
+  .ticker-track {
+    padding: 8px 0;
   }
 
   /* Home: photo beside the posts and projects */
@@ -836,6 +942,10 @@ html:has(.viewer[open]) {
     margin-top: 0;
   }
 
+  .about-side {
+    margin-top: 0;
+  }
+
   /* Projects: entries side by side */
   .entries {
     display: grid;
@@ -848,34 +958,19 @@ html:has(.viewer[open]) {
     margin-top: 0;
   }
 
-  /* Posts: reading column with the post details in a rail */
-  .post {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    grid-template-rows: auto auto 1fr;
-    column-gap: 24px;
-  }
-
-  .post > :is(.crumbs, .page-title) {
-    grid-column: 1 / -1;
-  }
-
-  .post > .post-meta {
-    grid-area: 3 / 2;
-    align-self: start;
-  }
-
-  .post > .prose {
-    grid-area: 3 / 1;
-  }
-
-  .post > hr {
-    display: none;
-  }
-
-  /* Photos may run wider than the text measure, up to their own 960px */
+  /* Posts: keep the reading column clean */
   .post .prose p:has(> img) {
     max-width: 960px;
+  }
+}
+
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%;
+  }
+
+  .frame {
+    max-width: 1320px;
   }
 }
 
@@ -919,7 +1014,7 @@ html:has(.viewer[open]) {
   }
 
   .menu a {
-    padding: 8px 2px;
+    padding: 8px 10px;
     text-align: center;
   }
 
@@ -936,23 +1031,66 @@ html:has(.viewer[open]) {
   }
 
   .banner h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
   }
 
   .page-title {
-    font-size: 2rem;
+    font-size: 1.85rem;
   }
 
   .title-404 {
     font-size: 4.5rem;
   }
+}
 
-  th,
-  td {
-    padding: 4px;
+/* ---------- Motion: stepped / mechanical, zero soft fades ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .brand::after {
+    animation: blink 1s steps(1) infinite;
   }
 
-  .tagcell {
-    font-size: 0.75rem;
+  .banner,
+  .page-title {
+    animation: stamp-in 0.22s steps(5, end) both;
+  }
+
+  .ticker-track [aria-hidden='true'] {
+    display: inline;
+  }
+
+  .ticker-track .ticker-group[aria-hidden='true'] {
+    display: flex;
+  }
+
+  .ticker-track {
+    animation: marquee 28s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes stamp-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }

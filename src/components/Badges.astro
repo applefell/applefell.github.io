@@ -31,7 +31,22 @@ const badges = [
     badges.map(({ src, alt, href }) => {
       // Keep each file's own format: Astro would otherwise convert them all to WebP.
       const img = <Image src={src} alt={alt} format={src.format} />;
-      return <li>{href ? <a href={href}>{img}</a> : img}</li>;
+      const isExternal = href?.startsWith('http');
+      return (
+        <li>
+          {href ? (
+            <a
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+            >
+              {img}
+            </a>
+          ) : (
+            img
+          )}
+        </li>
+      );
     })
   }
 </ul>

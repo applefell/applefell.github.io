@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import IndexTable from '../components/IndexTable.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getMusic, musicRow } from '../lib/content';
+
+const items = await Promise.all(
+  (await getMusic()).map(async (item) => ({ item, ...(await render(item)) })),
+);
+---
+
+<BaseLayout title="Music" description="music projects, tracks, mixes, and wips.">
+  <h1 class="page-title">Music</h1>
+
+  {
+    items.length === 0 ? (
+      <p class="roll-empty">
+        no music stuff up yet! check back later, or see what i'm listening to on{' '}
+        <a
+          href="https://www.last.fm/user/Apple_Fell"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Last.fm
+        </a>
+        .
+      </p>
+    ) : (
+      <>
+        {
+          items.length >= 4 && (
+            <IndexTable
+              caption="All music projects"
+              rows={items.map(({ item }) => musicRow(item))}
+            />
+          )
+        }
+
+        <div class="entries">
+          {items.map(({ item: { id, data }, Content }) => (
+            <article class="entry" id={id}>
+              <h2>{data.title}</h2>
+              <div class="entry-body prose">
+                <p class="meta">{[data.year, data.kind, ...data.tags].join(' / ')}</p>
+                {data.embedUrl && (
+                  <iframe
+                    class="embed"
+                    title={`${data.title} player`}
+                    width="100%"
+                    height="166"
+                    allow="autoplay; encrypted-media"
+                    loading="lazy"
+                    src={data.embedUrl}
+                  />
+                )}
+                {data.audioUrl && <audio controls preload="none" src={data.audioUrl} />}
+                <Content />
+                {data.listenUrl && (
+                  <p class="actions">
+                    <a href={data.listenUrl} target="_blank" rel="noopener noreferrer">
+                      listen &rarr;
+                    </a>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </>
+    )
+  }
+</BaseLayout>

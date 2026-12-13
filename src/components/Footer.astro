@@ -5,9 +5,8 @@ import Badges from './Badges.astro';
 
 <footer class="foot">
   <nav aria-label="Footer">
-    {NAV_LINKS.map(({ label, href }) => <a href={href}>[{label}]</a>)}
-    <a href="#top">[Top]</a>
+    {NAV_LINKS.map(({ label, href }) => <a href={href}>{label}</a>)}
+    <a href="#top">Top</a>
   </nav>
-  <p>~ made by angie ~</p>
   <Badges />
 </footer>

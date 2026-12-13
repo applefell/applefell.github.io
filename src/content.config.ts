@@ -43,4 +43,18 @@ const photos = defineCollection({
     }),
 });
 
-export const collections = { blog, projects, photos };
+const music = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/music' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    year: z.number().int(),
+    kind: z.enum(['track', 'ep', 'album', 'mix', 'cover', 'wip']).default('track'),
+    tags: z.array(z.string()).default([]),
+    audioUrl: z.string().optional(),
+    embedUrl: z.string().optional(),
+    listenUrl: z.string().optional(),
+  }),
+});
+
+export const collections = { blog, projects, photos, music };

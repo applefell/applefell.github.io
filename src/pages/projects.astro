@@ -10,12 +10,15 @@ const projects = await Promise.all(
 ---
 
 <BaseLayout title="Projects" description="Things Angie has made.">
-  <h1 class="page-title title-slab">Projects</h1>
-  <IndexTable
-    caption="All projects"
-    dateLabel="Year"
-    rows={projects.map(({ project }) => projectRow(project))}
-  />
+  <h1 class="page-title">Projects</h1>
+  {
+    projects.length >= 4 && (
+      <IndexTable
+        caption="All projects"
+        rows={projects.map(({ project }) => projectRow(project))}
+      />
+    )
+  }
 
   <div class="entries">
     {
@@ -28,8 +31,20 @@ const projects = await Promise.all(
             </p>
             <Content />
             <p class="actions">
-              {data.liveUrl && <a href={data.liveUrl}>[View {data.title}]</a>}
-              {data.repoUrl && <a href={data.repoUrl}>[Source code for {data.title}]</a>}
+              {data.liveUrl && (
+                <a
+                  href={data.liveUrl}
+                  target={data.liveUrl.startsWith('http') ? '_blank' : undefined}
+                  rel={data.liveUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                >
+                  open site &rarr;
+                </a>
+              )}
+              {data.repoUrl && (
+                <a href={data.repoUrl} target="_blank" rel="noopener noreferrer">
+                  source code &rarr;
+                </a>
+              )}
             </p>
           </div>
         </article>

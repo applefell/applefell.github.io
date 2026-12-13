@@ -16,7 +16,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         NAV_LINKS.map(({ label, href }) => (
           <li>
             <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-              [{label.toUpperCase()}]
+              {label.toUpperCase()}
             </a>
           </li>
         ))

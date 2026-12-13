@@ -1,5 +1,5 @@
 ---
-title: "Desert Arch"
+title: "Skyline Arch - Moab, Utah"
 image: ../../assets/photos/digital/MVC-015F.JPG
 alt: "A natural arch in red sandstone under a blue sky with a single wispy cloud"
 medium: "digital"

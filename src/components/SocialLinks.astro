@@ -6,7 +6,11 @@ import { SOCIAL_LINKS } from '../consts';
   {
     SOCIAL_LINKS.map(({ label, href }) => (
       <li>
-        <a href={href} rel={href.startsWith('http') ? 'me noopener' : undefined}>
+        <a
+          href={href}
+          target={href.startsWith('http') ? '_blank' : undefined}
+          rel={href.startsWith('http') ? 'me noopener noreferrer' : undefined}
+        >
           {label}
         </a>
       </li>

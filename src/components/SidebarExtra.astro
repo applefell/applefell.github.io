@@ -1,6 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import { CURRENTLY } from '../consts';
+import { getPhotosByMedium } from '../lib/content';
 import SocialLinks from './SocialLinks.astro';
+
+const photos = await getPhotosByMedium();
+const latestPhoto = [...photos.digital, ...photos.film].sort(
+  (a, b) => (b.data.date?.valueOf() ?? 0) - (a.data.date?.valueOf() ?? 0),
+)[0];
 ---
 
 <aside class="side-extra">
@@ -17,8 +24,27 @@ import SocialLinks from './SocialLinks.astro';
       }
     </dl>
   </section>
+
   <section class="box">
     <h2>Links</h2>
     <SocialLinks />
   </section>
+
+  {
+    latestPhoto && (
+      <section class="box">
+        <h2>Latest Shot</h2>
+        <a class="side-shot" href={`/photography/#${latestPhoto.data.medium}`}>
+          <Image
+            src={latestPhoto.data.image}
+            alt={latestPhoto.data.alt}
+            width={240}
+            widths={[180, 240]}
+            sizes="200px"
+          />
+          <span>{latestPhoto.data.title} &rarr;</span>
+        </a>
+      </section>
+    )
+  }
 </aside>

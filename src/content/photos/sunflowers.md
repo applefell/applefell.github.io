@@ -1,5 +1,5 @@
 ---
-title: "Sunflowers"
+title: "Sunflowers - Co"
 image: ../../assets/photos/digital/MVC-009S.JPG
 alt: "Tall yellow sunflowers against a deep blue sky, with a white fence and rooftops behind them"
 medium: "digital"

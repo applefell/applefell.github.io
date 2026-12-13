@@ -1,10 +1,9 @@
 ---
-import SocialLinks from '../components/SocialLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About" description="Who Angie is, what Angie likes, and where to find Angie.">
-  <h1 class="page-title title-double">About me</h1>
+<BaseLayout title="About" description="a little bit about me and what i'm into.">
+  <h1 class="page-title">About me</h1>
 
   <div class="about-grid">
     <div class="prose">
@@ -17,15 +16,66 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p>
         Most people probably know me from insta but if you don't that's pretty neat. Used to have a
         discord bot called YuiBot that I ultimately deleted cause I got tired of it (might make
-        another). otherwise I've been working mostly on learning game development &amp; computer
-        science in general. Also love music, mostly types of metal (Slipknot, Architects, Megadeth)
-        and futurebass (Nanahira, YUC'e, Moe Shop) but I do branch out from time to time.
+        another). Otherwise I've been working mostly on learning game development &amp; computer
+        science in general.
+      </p>
+
+      <h2>Music &amp; Stuff</h2>
+      <p>
+        I listen to a lot of metal (Slipknot, Architects, Megadeth) and futurebass (Nanahira,
+        YUC'e, Moe Shop), though I branch out from time to time.
+      </p>
+      <p>
+        I've also been getting into <a href="/photography/">photography</a> — shooting 35mm film on
+        a Canon AE-1 (mostly Ilford HP5+, Kodak Gold, and Fujicolor 400) and messing around with an
+        old Sony Digital Mavica MVC-FD74.
+      </p>
+
+      <h2>About This Site</h2>
+      <p>
+        Built with Astro, written on EndeavourOS, and fueled by AriZona Green Tea and Cheez-Its. If
+        you want to keep up with new posts without checking back manually, there's an{' '}
+        <a href="/rss.xml">RSS feed</a>.
       </p>
     </div>
 
-    <section aria-labelledby="contact">
-      <h2 id="contact">Where to find me</h2>
-      <SocialLinks />
-    </section>
+    <aside class="about-side" aria-label="Quick profile">
+      <section class="box">
+        <h2>Quick Facts</h2>
+        <dl class="currently">
+          <dt>Name:</dt>
+          <dd>Angie (applefell)</dd>
+          <dt>OS:</dt>
+          <dd>EndeavourOS</dd>
+          <dt>Cameras:</dt>
+          <dd>Canon AE-1, Sony Mavica MVC-FD74</dd>
+          <dt>Fuel:</dt>
+          <dd>AriZona Green Tea &amp; Cheez-Its</dd>
+        </dl>
+      </section>
+
+      <section class="box">
+        <h2>On Rotation</h2>
+        <dl class="currently">
+          <dt>Metal:</dt>
+          <dd>Slipknot, Architects, Megadeth</dd>
+          <dt>Futurebass:</dt>
+          <dd>Nanahira, YUC'e, Moe Shop</dd>
+          <dt>Games:</dt>
+          <dd>Minecraft, Roblox, Payday 2, VRChat</dd>
+        </dl>
+      </section>
+
+      <section class="box">
+        <h2>Explore</h2>
+        <ul class="social">
+          <li><a href="/blog/">Blog posts</a></li>
+          <li><a href="/projects/">Stuff I've made</a></li>
+          <li><a href="/music/">Music projects</a></li>
+          <li><a href="/photography/">Film &amp; digital photos</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </section>
+    </aside>
   </div>
 </BaseLayout>

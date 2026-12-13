@@ -7,15 +7,15 @@ const posts = await getPosts();
 const tags = getTags(posts);
 ---
 
-<BaseLayout title="Blog" description="Every post, newest first.">
-  <h1 class="page-title title-rule">Blog</h1>
+<BaseLayout title="Blog" description="random posts and updates.">
+  <h1 class="page-title">Blog</h1>
   {
     tags.length > 0 && (
       <p class="taglist">
-        Filter by tag:{' '}
+        Tags:{' '}
         {tags.map((tag) => (
           <a href={`/blog/tags/${tag.slug}/`}>
-            [{tag.name} ({tag.posts.length})]
+            #{tag.name} ({tag.posts.length})
           </a>
         ))}
       </p>
@@ -28,5 +28,5 @@ const tags = getTags(posts);
       <IndexTable caption="All posts, newest first" rows={posts.map(postRow)} />
     )
   }
-  <p class="actions"><a href="/rss.xml">[Subscribe by RSS]</a></p>
+  <p class="actions"><a href="/rss.xml">subscribe via RSS</a></p>
 </BaseLayout>

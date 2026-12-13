@@ -1,15 +1,15 @@
 export const SITE_TITLE = "Angie's Silly Site";
 export const SITE_DESCRIPTION =
-  "Angie's personal site: games, programming, VR, music and the occasional blog post.";
+  "angie's corner of the internet — games, code, VR, music, and random blog posts.";
 export const SITE_AUTHOR = 'Angie';
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   { label: 'Projects', href: '/projects/' },
+  { label: 'Music', href: '/music/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Photography', href: '/photography/' },
-  { label: 'RSS', href: '/rss.xml' },
 ];
 
 // Edit social links here; the sidebar and About page both read this list.

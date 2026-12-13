@@ -4,43 +4,42 @@ import type { IndexRow } from '../lib/content';
 interface Props {
   caption: string;
   rows: IndexRow[];
-  dateLabel?: string;
 }
-const { caption, rows, dateLabel = 'Date' } = Astro.props;
+const { caption, rows } = Astro.props;
 ---
 
-<table class="index">
-  <caption class="sr-only">{caption}</caption>
-  <thead>
-    <tr>
-      <th scope="col">{dateLabel}</th>
-      <th scope="col">Title</th>
-      <th scope="col">Tags</th>
-    </tr>
-  </thead>
-  <tbody>
-    {rows.map((row) => (
-      <tr>
-        <td class="date">
-          <time datetime={row.date}>{row.date}</time>
-          {row.flag && <span class={`flag flag-${row.flag.toLowerCase()}`}>{row.flag}</span>}
-        </td>
-        <td>
-          <a class="title" href={row.href}>{row.title}</a>
-          <span class="note">{row.note}</span>
-          {row.action && (
-            <a class="action" href={row.action.href} aria-label={`${row.action.text} ${row.title}`}>
-              [{row.action.text}]
-            </a>
-          )}
-        </td>
-        <td class="tagcell">
-          {row.tags.length === 0 && <span class="none">none</span>}
-          {row.tags.map((tag) =>
-            tag.href ? <a href={tag.href}>{tag.name}</a> : <span>{tag.name}</span>,
-          )}
-        </td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+<ul class="index-list" aria-label={caption}>
+  {
+    rows.map((row) => (
+      <li>
+        <div class="index-head">
+          <time class="date" datetime={row.date}>
+            {row.date}
+          </time>
+          <a class="title" href={row.href}>
+            {row.title}
+          </a>
+        </div>
+        {row.note && <span class="note">{row.note}</span>}
+        {(row.action || row.tags.length > 0) && (
+          <div class="index-meta">
+            {row.action && (
+              <a
+                class="action"
+                href={row.action.href}
+                target={row.action.href.startsWith('http') ? '_blank' : undefined}
+                rel={row.action.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                aria-label={`${row.action.text} ${row.title}`}
+              >
+                {row.action.text}
+              </a>
+            )}
+            {row.tags.map((tag) =>
+              tag.href ? <a href={tag.href}>#{tag.name}</a> : <span>#{tag.name}</span>,
+            )}
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ul>

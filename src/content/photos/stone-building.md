@@ -1,5 +1,5 @@
 ---
-title: "Stone Building"
+title: "Stone Building - Ouray, Co"
 image: ../../assets/photos/digital/MVC-010F.JPG
 alt: "A stone building with tall dark red doors beside a highway, with green slopes and a gray peak behind it"
 medium: "digital"

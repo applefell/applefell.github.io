@@ -15,6 +15,15 @@ export async function getProjects() {
   );
 }
 
+export type MusicItem = CollectionEntry<'music'>;
+
+export async function getMusic() {
+  const music = await getCollection('music');
+  return music.sort(
+    (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+  );
+}
+
 export type Photo = CollectionEntry<'photos'>;
 
 /** Photos split by medium, newest first. Undated ones go last, ordered by title. */
@@ -95,5 +104,16 @@ export function projectRow({ id, data }: Project): IndexRow {
     note: data.description,
     tags: data.tags.map((name) => ({ name })),
     action: data.liveUrl ? { href: data.liveUrl, text: 'view' } : undefined,
+  };
+}
+
+export function musicRow({ id, data }: MusicItem): IndexRow {
+  return {
+    date: String(data.year),
+    title: data.title,
+    href: `/music/#${id}`,
+    note: data.description,
+    tags: [data.kind, ...data.tags].map((name) => ({ name })),
+    action: data.listenUrl ? { href: data.listenUrl, text: 'listen' } : undefined,
   };
 }

@@ -19,56 +19,44 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     <p class="crumbs">
       <a href="/">home</a> &gt; <a href="/blog/">blog</a> &gt; {post.id}
     </p>
-    <h1 class="page-title title-rule">{title}</h1>
+    <h1 class="page-title">{title}</h1>
     <div class="post-meta">
-      <table class="facts">
-        <tbody>
-          <tr>
-            <th scope="row">Posted</th>
-            <td><time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time></td>
-          </tr>
-          {
-            updatedDate && (
-              <tr>
-                <th scope="row">Updated</th>
-                <td>
-                  <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time>
-                </td>
-              </tr>
-            )
-          }
-          {
-            tags.length > 0 && (
-              <tr>
-                <th scope="row">Tags</th>
-                <td class="taglist">
-                  {tags.map((tag) => (
-                    <a href={`/blog/tags/${tagSlug(tag)}/`}>{tag}</a>
-                  ))}
-                </td>
-              </tr>
-            )
-          }
-        </tbody>
-      </table>
-
+      <span>
+        Posted <time datetime={isoDate(pubDate)}>{isoDate(pubDate)}</time>
+      </span>
       {
-        toc.length > 1 && (
-          <nav class="toc" aria-labelledby="toc-title">
-            <h2 id="toc-title">Contents</h2>
-            <ul>
-              {toc.map((h) => (
-                <li class={`depth-${h.depth}`}>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        updatedDate && (
+          <span>
+            {' '}
+            / Updated <time datetime={isoDate(updatedDate)}>{isoDate(updatedDate)}</time>
+          </span>
+        )
+      }
+      {
+        tags.length > 0 && (
+          <span class="taglist">
+            {tags.map((tag) => (
+              <a href={`/blog/tags/${tagSlug(tag)}/`}>#{tag}</a>
+            ))}
+          </span>
         )
       }
     </div>
 
-    <hr />
+    {
+      toc.length > 1 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <h2 id="toc-title">Contents</h2>
+          <ul>
+            {toc.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
 
     <div class="prose">
       <slot />
@@ -81,7 +69,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     {
       older && (
         <a class="older" href={`/blog/${older.id}/`} rel="prev">
-          <span>[&lt;&lt; Older post]</span>
+          <span>&lt;&lt; Older post</span>
           {older.data.title}
         </a>
       )
@@ -89,7 +77,7 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
     {
       newer && (
         <a class="newer" href={`/blog/${newer.id}/`} rel="next">
-          <span>[Newer post &gt;&gt;]</span>
+          <span>Newer post &gt;&gt;</span>
           {newer.data.title}
         </a>
       )
