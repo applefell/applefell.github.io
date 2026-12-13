@@ -2,7 +2,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://applefell.github.io',
+  site: 'https://applefell.fyi',
   output: 'static',
   integrations: [sitemap()],
   markdown: {
