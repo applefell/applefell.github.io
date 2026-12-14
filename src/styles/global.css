@@ -1096,7 +1096,7 @@ html:has(.viewer[open]) {
 }
 
 /* ---------- Touch targets: 48px hit areas on phones / touch screens ---------- */
-@media (max-width: 700px), (pointer: coarse) {
+@media all {
   .menu a {
     display: flex;
     align-items: center;
