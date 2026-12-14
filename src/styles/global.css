@@ -1094,3 +1094,39 @@ html:has(.viewer[open]) {
     transform: translateX(-50%);
   }
 }
+
+/* ---------- Touch targets: 48px hit areas on phones / touch screens ---------- */
+@media (max-width: 700px), (pointer: coarse) {
+  .menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  .social a,
+  .actions a,
+  .taglist a,
+  .pager a,
+  .foot nav a {
+    display: inline-block;
+    padding: 12px 6px;
+  }
+
+  .actions a,
+  .taglist a {
+    margin-right: 4px;
+  }
+
+  .foot nav a {
+    margin: 0;
+  }
+
+  .badges {
+    row-gap: 18px;
+  }
+
+  .filters button {
+    min-height: 48px;
+  }
+}
