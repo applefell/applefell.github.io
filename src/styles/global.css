@@ -1109,8 +1109,12 @@ html:has(.viewer[open]) {
   .taglist a,
   .pager a,
   .foot nav a {
-    display: inline-block;
-    padding: 12px 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 6px;
   }
 
   .actions a,
